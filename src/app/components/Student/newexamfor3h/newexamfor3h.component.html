@@ -1,0 +1,100 @@
+<div class="row mt-3">
+    <div class="col-md-3">
+        <h4>Class: 3he</h4>
+    </div>
+    <div class="col-md-3">
+        <label for="examType">Exam Type</label>
+        <select class="form-control" name="examType" id="examType" [(ngModel)]="examtype">
+            <option value='Weekly'>Weekly</option>
+            <option value='Monthly'>Monthly</option>
+            <option value='Periodic'>Periodic</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="department">Department</label>
+        <select class="form-control" name="department" id="department" [(ngModel)]="department">
+            <option value='Pure'>Pure</option>
+            <option value='App'>App</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="duration">Duration (Min)</label>
+        <input type="number" id="duration" name="duration" class="form-control" [(ngModel)]="duration" />
+    </div>
+</div>
+<div class="row mt-3">
+    <h5>Available Lessons</h5>
+    <div class="col-md-3">
+        <h6>Algebra Lessons</h6>
+        <select class="form-control">
+            <option *ngFor="let al of lessons.al" [value]="al">{{al}}</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <h6>Calculus Lessons</h6>
+        <select class="form-control">
+            <option *ngFor="let cl of lessons.cl" [value]="cl">{{cl}}</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <h6>Statics Lessons</h6>
+        <select class="form-control">
+            <option *ngFor="let st of lessons.st" [value]="st">{{st}}</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <h6>dynamics Lessons</h6>
+        <select class="form-control">
+            <option *ngFor="let di of lessons.di" [value]="di">{{di}}</option>
+        </select>
+    </div>
+</div>
+<div class="row mt-3">
+    <div class="col-md-4">
+        <label for="lessondepartment">Department</label>
+        <select class="form-control" name="lessondepartment" id="lessondepartment" [(ngModel)]="lessondepartment">
+            <option value='AL'>Algebra</option>
+            <option value='CL'>Calculus</option>
+            <option value='ST'>Statics</option>
+            <option value='DI'>Dynamics</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="lesson">Lesson</label>
+        <input type="text" id="lesson" name="lesson" class="form-control" [(ngModel)]="lesson" />
+    </div>
+    <div class="col-md-4">
+        <label for="questionsCount">Number of Questions</label>
+        <input type="number" id="questionsCount" name="questionsCount" class="form-control"
+            [(ngModel)]="questionsCount" />
+    </div>
+    <div class="col-md-12 mt-3 text-center">
+        <button class="btn btn-primary" (click)="AddToExamData()">Add to Exam</button>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h5>Exam Data</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Lesson</th>
+                    <th>Number of Questions</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of ExamData; let i = index">
+                    <td>{{data.department}}</td>
+                    <td>{{data.lesson}}</td>
+                    <td>{{data.qn}}</td>
+                    <td><button class="btn btn-danger btn-sm" (click)="RemoveFromExamData(i)">Remove</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-12 d-flex flex-row-reverse">
+        <button class="btn btn-success" [disabled]="ExamData.length===0" (click)="saveExam()">Create Exam</button>
+    </div>
+</div>

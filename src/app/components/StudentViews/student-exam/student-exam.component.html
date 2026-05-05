@@ -1,0 +1,30 @@
+<div class="container mt-5">
+        <div class="btn-group">
+            <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                {{ selectedExam || 'Type The Exam' }}
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" (click)="selectExam('Monthly')">Monthly</a></li>
+                <li><a class="dropdown-item" (click)="selectExam('Periodic')">Periodic</a></li>
+                <li><a class="dropdown-item" (click)="selectExam('Weekly')">Weekly</a></li>
+                <li><a class="dropdown-item" (click)="selectExam('Test Yourself')">Test Yourself</a></li>
+            </ul>
+        </div>
+        <a *ngIf="showExamButton" class="d-flex justify-content-center align-items-center" (click)="EnterExam()">
+            <button class="btn btn-primary" style="margin-top: 45px;"> Enter the Exam <i
+                    class="fas fa-angle-double-right"></i></button>
+        </a>
+        <div *ngIf="showExtraDropdowns" class="d-flex gap-3 mt-3">
+            <select class="form-select">
+                <option disabled selected> Department</option>
+                i want a code to make the option take click event
+
+                <option *ngFor="let opt of extraOptions1">{{ opt }}</option>
+            </select>
+            <select class="form-select">
+                <option disabled selected> Lessons</option>
+                <option *ngFor="let opt of extraOptions2">{{ opt }}</option>
+            </select>
+        </div>
+    </div>

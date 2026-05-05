@@ -1,0 +1,28 @@
+<div class="row">
+        <div class="col-12">
+            <a class="btn btn-primary ms-2 my-3" (click)="ChangeGraduatedview()">
+                <h5>
+                    <span *ngIf="!IsAll">عرض المزيد</span>
+                    <span *ngIf="IsAll">عرض اقل</span>
+                </h5>
+            </a>
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الاسم</th>
+                        <th>السنة</th>
+                        <th>التخصص</th>
+                        <th>النوع</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let grad of filterGraduated">
+                        <td>{{ grad.name }}</td>
+                        <td>{{ grad.year }}</td>
+                        <td>{{ grad.department }}</td>
+                        <td>{{ grad.type }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>

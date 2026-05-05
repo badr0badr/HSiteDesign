@@ -1,0 +1,120 @@
+<section class="mt-4">
+  <div>
+    <table class="table table-hover table-bordered text-center shadow">
+      <thead class="table-primary">
+        <tr>
+          <th colspan="1">
+            <h4 class="m-0">تقارير شهور </h4>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let exam of exams">
+          <td>
+            <a (click)="ViewReport(exam.examId)" class="text-decoration-none text-primary fw-bold">
+              {{exam.month}}
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  <section class="mt-4" *ngIf="Report">
+    <div dir="rtl" class="text-center">
+      <!-- بيانات الطالب -->
+      <table class="table table-bordered text-center shadow fs-5 fw-bold text-dark">
+        <thead class="table-success">
+          <tr>
+            <th colspan="4">
+              <h4 class="m-0">بيانات الطالب الأساسية</h4>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الاسم</td>
+            <td colspan="3">{{Report.name}}</td>
+          </tr>
+          <tr>
+            <td>التليفون</td>
+            <td colspan="3">{{Report.tel}}</td>
+          </tr>
+          <tr>
+            <td>ID</td>
+            <td colspan="3">{{Report.studentId}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- أنا في شهر -->
+      <table class="table table-bordered text-center shadow mt-4 fs-5 fw-bold text-dark">
+        <thead class="table-info">
+          <tr>
+            <th colspan="4">
+              <h4 class="m-0">أنا في شهر {{Report.month}}</h4>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الواجبات</td>
+            <td colspan="3">{{Report.hwView}}</td>
+          </tr>
+          <tr>
+            <td>الأداء داخل الحصة</td>
+            <td colspan="3">{{Report.clView}}</td>
+          </tr>
+          <tr>
+            <td>المستوى العلمي</td>
+            <td colspan="3">{{Report.examView}}</td>
+          </tr>
+          <tr>
+            <td>الإجمالي</td>
+            <td colspan="3">{{Report.totalView}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- التقييم الشهري -->
+      <table class="table table-bordered text-center shadow mt-4 fs-5 fw-bold text-dark">
+        <thead class="table-secondary">
+          <tr>
+            <th colspan="4">
+              <h4 class="m-0">التقييم الشهري = 400 درجة</h4>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="2">الواجبات</td>
+            <td>100</td>
+            <td>{{Report.hwResult}}</td>
+          </tr>
+          <tr>
+            <td colspan="2">امتحانات الحصة</td>
+            <td>100</td>
+            <td>{{Report.clResult}}</td>
+          </tr>
+          <tr>
+            <td colspan="2">الامتحان الشهري MCQ</td>
+            <td>100</td>
+            <td>{{Report.examResult}}</td>
+          </tr>
+          <tr>
+            <td colspan="2">إعدادات العقل HMS</td>
+            <td>100</td>
+            <td>{{Report.horizonResult}}</td>
+          </tr>
+          <tr>
+            <td colspan="2">الإجمالي</td>
+            <td>400</td>
+            <td>{{Report.totalResult}}</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="fw-bold text-danger">ملحوظات عامة : {{Report.note}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>

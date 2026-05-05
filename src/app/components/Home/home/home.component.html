@@ -1,0 +1,140 @@
+<div *ngIf="isloading"
+    class="loadingscreen position-fixed z-3 top-0 bottom-0 start-0 end-0 bg-white d-flex justify-content-center align-items-center">
+    <span class="loader"></span>
+</div>
+<nav class="navbar navbar-expand-md bg-body-tertiary">
+    <div class="container-fluid">
+        <div class="d-flex align-items-center">
+            <!-- <img src="assets/H.png" alt="logo" class="logo me-2"> -->
+            <h1 class="navbar-brand mb-0 text-bl">Horizon </h1>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav d-flex justify-content-center w-100">
+                <li class="nav-item" *ngIf="LoginRole !== 'P'">
+                    <a class="nav-link" (click)="ChangeSection('home')">Home</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'P'">
+                    <a class="nav-link" (click)="ChangeSection('home')">الرئيسية</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'P'">
+                    <a class="nav-link" (click)="ChangeSection('graduated')">الخريجين</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole !== 'P'">
+                    <a class="nav-link" (click)="ChangeSection('graduated')">Graduated</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'P'">
+                    <a class="nav-link" (click)="ChangeSection('reports')">تقارير</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'P'">
+                    <a class="nav-link" (click)="ChangeSection('PeriodicReports')">تقارير فترية</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'S'">
+                    <a class="nav-link" (click)="ChangeSection('studentexam')">Exam</a>
+                </li>
+                <li class="nav-item" *ngIf="LoginRole === 'S'">
+                    <a class="nav-link" (click)="ChangeSection('studentreviewexam')">Review Exam</a>
+                </li>
+                <li class="nav-item dropdown" *ngIf="LoginRole === 'H'">
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Students</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="ChangeSection('Student')">Student Data</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('AddStudent')">Add Student</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('EditStudent')">Edit Student</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('AddReports')">Add Reports</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('UnSeenReports')">UnSeen Reports</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown" *ngIf="LoginRole === 'H'">
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">Exam</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="ChangeSection('StartExam')">Start Exam</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('EditExam')">Edit Exam</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('ExamResults')">Exam Results</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('ExamAvarge')">Exam Avarge</a></li>
+                        <li><a class="dropdown-item" (click)="ChangeSection('FinshExam')">Finsh Exam</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown" *ngIf="LoginRole === 'H'">
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">3H Students</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="ChangeSection('NewExamFor3h')">New Exam</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="btn btn-danger Logoutbtn" (click)="LogOut()">Logout<i class="fas fa-sign-out-alt"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div *ngIf="User.id" class="title-div d-flex justify-content-between align-items-center p-2 bg-primary text-white">
+    <div>ID: {{ User.id}}</div>
+    <div dir="rtl">الاسم : {{ User.name}}</div>
+    <div *ngIf="LoginRole === 'H'" dir="rtl">Role : {{ User.role}}</div>
+</div>
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<!-- sections -->
+<div>
+    <section *ngIf="SectionName==='home'">
+        <app-start-home></app-start-home>
+    </section>
+    <section *ngIf="SectionName==='graduated'">
+        <app-graduated></app-graduated>
+    </section>
+    <section *ngIf="SectionName==='reports'">
+        <app-parent-home></app-parent-home>
+    </section>
+    <section *ngIf="SectionName==='studentexam'">
+        <app-student-exam></app-student-exam>
+    </section>
+    <section *ngIf="SectionName==='UnSeenReports'">
+        <app-unseen-reports></app-unseen-reports>
+    </section>
+    <section *ngIf="SectionName==='studentreviewexam'">
+        <app-student-reviw-exam></app-student-reviw-exam>
+    </section>
+    <section *ngIf="SectionName==='AddStudent'">
+        <app-student-add></app-student-add>
+    </section>
+    <section *ngIf="SectionName==='EditStudent'">
+        <app-student-edit></app-student-edit>
+    </section>
+    <section *ngIf="SectionName==='Student'">
+        <app-student-table></app-student-table>
+    </section>
+    <section *ngIf="SectionName==='StartExam'">
+        <app-start-exam></app-start-exam>
+    </section>
+    <section *ngIf="SectionName==='EditExam'">
+        <app-edit-exam></app-edit-exam>
+    </section>
+    <section *ngIf="SectionName==='ExamResults'">
+        <app-exam-results></app-exam-results>
+    </section>
+    <section *ngIf="SectionName==='ExamAvarge'">
+        <app-exam-avarge></app-exam-avarge>
+    </section>
+    <section *ngIf="SectionName==='FinshExam'">
+        <app-finsh-exam></app-finsh-exam>
+    </section>
+    <section *ngIf="SectionName==='NewExamFor3h'">
+        <app-newexamfor3h></app-newexamfor3h>
+    </section>
+    <section *ngIf="SectionName==='AddReports'">
+        <app-add-reports></app-add-reports>
+    </section>
+    <section *ngIf="SectionName==='PeriodicReports'">
+        <app-periodicreport></app-periodicreport>
+    </section>
+</div>

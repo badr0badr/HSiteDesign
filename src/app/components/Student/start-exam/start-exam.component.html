@@ -1,0 +1,18 @@
+<div class="border my-3 p-4">
+    <h2 class="text-center">Add Exam For Student</h2>
+    <h4><label for="studentId">ID</label></h4>
+    <input type="text" id="studentId" name="studentId" class="form-control my-3" placeholder="Enter Student ID"
+        [(ngModel)]="studentId" />
+    <div class="d-flex justify-content-center">
+        <button class="btn btn-primary" (click)="AddExamForStudent()">Add Exam</button>
+    </div>
+</div>
+<div class="border my-3 p-4">
+    <h2 class="text-center">Add Exam For Grade</h2>
+    <h4><label for="grade">Group</label></h4>
+    <input type="text" id="grade" name="grade" class="form-control my-3" placeholder="Enter Group ... EX : 3h"
+        [(ngModel)]="grade" />
+    <div class="d-flex justify-content-center">
+        <button class="btn btn-primary" (click)="AddExamForGrade()">Add Exam</button>
+    </div>
+</div>

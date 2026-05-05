@@ -1,0 +1,191 @@
+<!-- <div class="container d-flex justify-content-center align-items-center">
+  <div class="card p-4 shadow" style="width: 400px; border-radius: 15px;" class="box">
+    <h1 class="text-center mb-4">
+      <div class="logo-img">
+        <img src="../../../assets/horizon logo.png" alt="Logo" />
+      </div>
+    </h1>
+    <form [formGroup]="loginform" (ngSubmit)="submitlogin(loginform)">
+      <h1 class="text-center">Log In</h1>
+      <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+        <p class="m-0 p-1">{{apierror}}</p>
+      </div>
+      <div class="my-2">
+        <h3> <label for="userName">ID</label></h3>
+        <input formControlName="id" type="text" id="id" name="id" class="form-control" required>
+        <div class="alert alert-danger p-0 mt-1" *ngIf="loginform.get('id')?.touched && loginform.get('id')?.errors">
+          <p class="m-0 p-1" *ngIf="loginform.get('id')?.errors?.['required']">user Name is required </p>
+          <p class="m-0 p-1" *ngIf="loginform.get('id')?.errors?.['minlength']">user Name min length is 6 </p>
+        </div>
+      </div>
+      <div class="my-2">
+        <h3> <label for="password">Password</label></h3>
+        <input formControlName="password" type="password" id="password" name="password" class="form-control" required>
+        <div class="alert alert-danger p-0 mt-1"
+          *ngIf="loginform.get('password')?.touched && loginform.get('password')?.errors">
+          <p class="m-0 p-1" *ngIf="loginform.get('password')?.errors?.['required']">password is required </p>
+        </div>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" id="Horizon" type="radio" (click)="changeRadio('Horizon')" name="userType"
+          required />
+        <label for="Horizon" class="form-check-label">
+          <h5> Horizon </h5>
+        </label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" id="Parent" (click)="changeRadio('Parent')" name="userType"
+          required />
+        <label for="Parent" class="form-check-label">
+          <h5> Parent </h5>
+        </label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" id="Student" (click)="changeRadio('Student')" name="userType"
+          required />
+        <label for="Student" class="form-check-label">
+          <h5> Student </h5>
+        </label>
+      </div>
+      <button [disabled]="loginform.invalid" class="btn btn-primary text-white ms-auto mt-3 d-block w-100">
+        <h4><span *ngIf="!isloading">Log In</span></h4>
+        <i *ngIf="isloading" class="fas fa-spinner fa-spin ms-2"></i>
+      </button>
+    </form>
+    <button class="btn btn-info text-white ms-auto mt-3 d-block w-100" (click)="GuestLogin()">
+      <h4>Vist as Guest</h4>
+    </button>
+  </div>
+</div> -->
+
+<!-- <div class="page-wrapper">
+  
+  <ul class="bubbles">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+
+  <div class="box shadow">
+    <div class="logo-img text-center">
+      <img src="../../../assets/horizon logo.png" alt="Logo"/>
+    </div>
+
+    <form [formGroup]="loginform" (ngSubmit)="submitlogin(loginform)">
+      <h2 class="text-center mb-4 fw-bold">Log In</h2>
+
+      <div *ngIf="apierror" class="alert alert-danger p-2 mb-3 small text-center border-0">
+        {{apierror}}
+      </div>
+
+      <div class="mb-3">
+        <h5> <label for="id" class="form-label">ID</label></h5>
+        <input formControlName="id" type="text" id="id" class="form-control" placeholder="Enter Your ID">
+        <div class="text-warning mt-1" *ngIf="loginform.get('id')?.touched && loginform.get('id')?.errors">
+          <small *ngIf="loginform.get('id')?.errors?.['required']">ID is required</small>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <h5><label for="password" class="form-label">Password</label></h5>
+        <input formControlName="password" type="password" id="password" class="form-control" placeholder="••••••••">
+      </div>
+
+      <div class="d-flex justify-content-between my-4">
+        <div class="form-check">
+          <input class="form-check-input" id="Horizon" type="radio" (click)="changeRadio('Horizon')" name="userType" />
+          <label for="Horizon" class="form-check-label px-1">Horizon</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="Parent" (click)="changeRadio('Parent')" name="userType" />
+          <label for="Parent" class="form-check-label px-1">Parent</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="Student" (click)="changeRadio('Student')" name="userType" />
+          <label for="Student" class="form-check-label px-1">Student</label>
+        </div>
+      </div>
+
+      <button [disabled]="loginform.invalid" class="btn btn-primary text-white w-100">
+        <span *ngIf="!isloading">Log In</span>
+        <i *ngIf="isloading" class="fas fa-spinner fa-spin"></i>
+      </button>
+    </form>
+
+    <button class="btn btn-info text-white w-100 mt-3" (click)="GuestLogin()">
+      Visit as Guest
+    </button>
+  </div>
+</div> -->
+
+
+
+
+<div class="page-wrapper">
+  <ul class="bubbles">
+    <li *ngFor="let b of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]" (click)="popBubble($event)" [style.top]="(b * 7) + '%'"
+      [style.left]="(b * 13 % 90) + '%'" [style.width.px]="40 + (b * 3 % 50)" [style.height.px]="40 + (b * 3 % 50)"
+      [style.animationDelay]="(b * 0.5) + 's'">
+    </li>
+  </ul>
+
+  <div class="box shadow">
+    <div class="logo-img text-center">
+      <img src="../../../assets/horizon logo.png" alt="Logo" />
+    </div>
+
+    <form [formGroup]="loginform" (ngSubmit)="submitlogin(loginform)">
+      <h2 class="text-center mb-4 fw-bold">Log In</h2>
+
+      <div *ngIf="apierror" class="alert alert-danger p-2 mb-3 small text-center border-0">
+        {{apierror}}
+      </div>
+
+      <div class="mb-3">
+        <h5> <label for="id" class="form-label">ID</label></h5>
+        <input formControlName="id" type="text" id="id" class="form-control" placeholder="Enter Your ID">
+        <div class="text-warning mt-1" *ngIf="loginform.get('id')?.touched && loginform.get('id')?.errors">
+          <small *ngIf="loginform.get('id')?.errors?.['required']">ID is required</small>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <h5><label for="password" class="form-label">Password</label></h5>
+        <input formControlName="password" type="password" id="password" class="form-control" placeholder="••••••••">
+      </div>
+
+      <div class="d-flex justify-content-between my-4">
+        <div class="form-check">
+          <input class="form-check-input" id="Horizon" type="radio" (click)="changeRadio('Horizon')" name="userType" />
+          <label for="Horizon" class="form-check-label px-1">Horizon</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="Parent" (click)="changeRadio('Parent')" name="userType" />
+          <label for="Parent" class="form-check-label px-1">Parent</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" id="Student" (click)="changeRadio('Student')" name="userType" />
+          <label for="Student" class="form-check-label px-1">Student</label>
+        </div>
+      </div>
+
+      <button [disabled]="loginform.invalid" class="btn btn-primary text-white w-100">
+        <span *ngIf="!isloading">Log In</span>
+        <i *ngIf="isloading" class="fas fa-spinner fa-spin"></i>
+      </button>
+    </form>
+
+    <button class="btn btn-info text-white w-100 mt-3" (click)="GuestLogin()">
+      Visit as Guest
+    </button>
+  </div>
+</div>

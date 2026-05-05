@@ -1,0 +1,96 @@
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.navbar {
+    background-color: #79BED9 !important;
+    color: #ffffff;
+    width: 100%;
+    height: auto;
+}
+.nav-link{
+    color: #000000;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.Logoutbtn{
+    color: #000000;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-wrap:nowrap;
+}
+a{
+    color: #000000 !important;
+    font-size: 27px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+h1{
+    color: #000000 !important;
+    font-size: 25px;
+}
+.question-card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.question-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.Questioncontainor{
+  position: relative;
+}
+.Questioncover{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; 
+}
+.question-number {
+  width: 80px;
+  height: 40px; 
+  background: #007bff;
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+.question-numberF {
+  width: 80px;
+  height: 40px; 
+  background: #e80f0f;
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+.side-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}

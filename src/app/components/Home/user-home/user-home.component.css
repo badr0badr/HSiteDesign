@@ -1,0 +1,38 @@
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.navbar {
+    background-color: #79BED9 !important;
+    color: #ffffff;
+    width: 100%;
+    height: auto;
+}
+.nav-link{
+    color: #000000;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.Logoutbtn{
+    color: #000000;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-wrap:nowrap;
+}
+a{
+    color: #000000 !important;
+    font-size: 27px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+h1{
+    color: #000000 !important;
+    font-size: 25px;
+}   

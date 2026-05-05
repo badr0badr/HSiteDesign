@@ -1,0 +1,43 @@
+:root{
+  --base-color:#28AFDC;
+  --sec-color:#3485ef;
+  --main-color:#0c637f;
+}
+.logo-img {
+  max-width: 70%;
+}
+.title-div{
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* ----------------------------- */
+.report-section {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header-title, .sub-header {
+  color: #000;
+  font-weight: bold;
+}
+
+
+.table th, .table td {
+  border: 1px solid #000 !important;
+  padding: 8px;
+}
+
+.small-text td {
+  font-size: 5rem;
+  padding: 2px;
+}
+
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 0.9rem;
+    padding: 10px !important;
+  }
+}

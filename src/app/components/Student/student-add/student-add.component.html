@@ -1,0 +1,55 @@
+<div class="row my-4 ">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <h1 class="text-center">إضافة عميل</h1>
+        <form [formGroup]="addstudentform" (ngSubmit)="addstudent(addstudentform)">
+            <div class="my-2">
+                <label for="id">ID</label>
+                <input formControlName="id" type="text" id="id" name="id" class="form-control" maxlength="100">
+                <div *ngIf="addstudentform.get('id')?.touched && addstudentform.get('id')?.errors" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('id')?.errors?.['required']">ID is required</p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('id')?.errors?.['pattern']">ID must be 5 Chars</p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="name">Student Name</label>
+                <input formControlName="name" type="text" id="name" name="name" class="form-control" maxlength="400">
+                <div *ngIf="addstudentform.get('name')?.touched && addstudentform.get('name')?.errors" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('name')?.errors?.['required']">Student Name is required</p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('name')?.errors?.['maxlength']">Student Name must be less than 400 characters </p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('name')?.errors?.['minlength']">Student Name must be more than 3 characters </p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="phoneNumber">Student Phone Number</label>
+                <input formControlName="phoneNumber" type="text" id="phoneNumber" name="phoneNumber" class="form-control" maxlength="11">
+                <div *ngIf="addstudentform.get('phoneNumber')?.touched && addstudentform.get('phoneNumber')?.errors" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('phoneNumber')?.errors?.['required']">Phone Number is required</p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('phoneNumber')?.errors?.['maxlength']">Phone Number must be 11 characters </p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('phoneNumber')?.errors?.['minlength']">Phone Number must be 11 characters </p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="parentPhoneNumber">Parent Phone Number</label>
+                <input formControlName="parentPhoneNumber" type="text" id="parentPhoneNumber" name="parentPhoneNumber" class="form-control" maxlength="11">
+                <div *ngIf="addstudentform.get('parentPhoneNumber')?.touched && addstudentform.get('parentPhoneNumber')?.errors" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('parentPhoneNumber')?.errors?.['required']">Parent Phone Number is required</p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('parentPhoneNumber')?.errors?.['maxlength']">Parent Phone Number must be 11 characters </p>
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('parentPhoneNumber')?.errors?.['minlength']">Parent Phone Number must be 11 characters </p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="password">Password</label>
+                <input formControlName="password" type="text" id="password" name="password" class="form-control" maxlength="300">
+                <div *ngIf="addstudentform.get('password')?.touched && addstudentform.get('password')?.errors" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addstudentform.get('password')?.errors?.['required']">Password is required</p>
+                </div>
+            </div>
+            <button [disabled]="addstudentform.invalid" class="btn btn-primary ms-auto mt-3 d-block">
+                <span *ngIf="!isloading">Add</span>
+                <i *ngIf="isloading" class="fas fa-spinner fa-spin ms-2"></i>
+            </button>
+        </form>
+    </div>
+    <div class="col-md-3"></div>
+</div>

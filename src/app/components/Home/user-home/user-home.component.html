@@ -1,0 +1,98 @@
+<div *ngIf="isloading"
+    class="loadingscreen position-fixed z-3 top-0 bottom-0 start-0 end-0 bg-white d-flex justify-content-center align-items-center">
+    <span class="loader"></span>
+</div>
+
+<nav class="navbar navbar-expand-md bg-body-tertiary">
+    <div class="container-fluid">
+        <div class="d-flex align-items-center">
+            <img src="assets/H.png" alt="logo" class="logo me-2">
+            <h1 class="navbar-brand mb-0 text-bl">Horizon </h1>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav d-flex justify-content-center w-100">
+                <li class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Student')">Student</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AddStudent')">Add Student</a>
+                </li>
+                <li hidden class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('EditStudent')">Edit Student</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('StartExam')">Start Exam</a>
+                </li>
+                <li hidden class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('EditExam')">Edit Exam</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('ExamResults')">Exam Results</a>
+                </li>
+                <li hidden class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('ExamAvarge')">Exam Avarge</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('FinshExam')">Finish Exam</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">3H</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" (click)="ChangSection('NewExamFor3h')">New Exam</a></li>
+                        <li hidden><a class="dropdown-item">Another action</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="btn btn-danger Logoutbtn" [routerLink]="'/login'">Logout<i
+                            class="fas fa-sign-out-alt"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div>
+    <div class="title-div d-flex justify-content-between align-items-center p-2 bg-primary text-white">
+        <div>ID: {{ Userdata.id}}</div>
+        <div>Name: {{Userdata.name}}</div>
+        <div dir="rtl">Role : {{ Userdata.role}}</div>
+    </div>
+</div>
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="container">
+    <section *ngIf="SectionName==='AddStudent'">
+        <app-student-add></app-student-add>
+    </section>
+    <section *ngIf="SectionName==='EditStudent'">
+        <app-student-edit></app-student-edit>
+    </section>
+    <section *ngIf="SectionName==='Student'">
+        <app-student-table></app-student-table>
+    </section>
+    <section *ngIf="SectionName==='StartExam'">
+        <app-start-exam></app-start-exam>
+    </section>
+    <section *ngIf="SectionName==='EditExam'">
+        <app-edit-exam></app-edit-exam>
+    </section>
+    <section *ngIf="SectionName==='ExamResults'">
+        <app-exam-results></app-exam-results>
+    </section>
+    <section *ngIf="SectionName==='ExamAvarge'">
+        <app-exam-avarge></app-exam-avarge>
+    </section>
+    <section *ngIf="SectionName==='FinshExam'">
+        <app-finsh-exam></app-finsh-exam>
+    </section>
+    <section *ngIf="SectionName==='NewExamFor3h'">
+        <app-newexamfor3h></app-newexamfor3h>
+    </section>
+</div>

@@ -1,0 +1,142 @@
+<!-- Posts-->
+<div class="row" *ngIf="Posts.length>0">
+    <div class="col-12">
+        <h3 class="mb-4 mt-5 text-center">Posts</h3>
+    </div>
+    <div class="col-12">
+        <div *ngFor="let post of Posts">
+        </div>
+    </div>
+</div>
+<!-- <<section-1>> -->
+<section class="py-3 bg-white">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="../../../../assets/about us.webp" class="img-fluid rounded-3 shadow" alt="Students Learning">
+            </div>
+            <div class="col-lg-6 text-end">
+                <h1 class="display-5 fw-bold text-dark mb-3">من نحن</h1>
+                <!-- <h6 class="text-primary fw-bold text-uppercase">ابدأ التعلم اليوم</h6> -->
+                <p class="lead text-primary fw-bold mb-4">
+                    HORIZON – أكاديمية التفكير والرياضيات
+                    <br>
+                    من أكتر من 10 سنين، ساعدنا آلاف الأطفال يطوروا نفسهم
+                    <br>
+                    (Math & Life Academy – Since 2013)
+                    📩 تواصل معنا الآن
+                </p>
+                <li>
+                    <ul class="text-muted fw-bold">بناء الانسان رسالتنا ونجاحه مهمتنا </ul>
+                    <ul class="text-muted fw-bold">تنميه نواحي التفكير والابتكار واعمال العقل في حل المشكلات
+                    </ul>
+                    <ul class="text-muted fw-bold"> تطوير الثقه بالنفس والايمان
+                    </ul>
+                    <ul class="text-muted fw-bold">بالقدره علي النجاح والتفوق
+                    </ul>
+                    <ul class="text-muted fw-bold">اعمال العقل والحكم علي الامور
+                    </ul>
+                    <ul class="text-muted fw-bold">القدرة علي التخطيط للوصول الي الاهداف
+                    </ul>
+                    <ul class="text-muted fw-bold">القضاء علي الخوف الناتج من عدم إِعمال العقل وعن عدم الثقة بالنفس
+                    </ul>
+                    <ul class="text-muted fw-bold">تربية مفهوم أهمية الوقت واحترام المواعيد
+                    </ul>
+                    <ul class="text-muted fw-bold">التفوق الدراسي الناتج عن الفهم الحقيقي</ul>
+                </li>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <div class="col-12 text-center">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline src="../../../../assets/horizonstudents.mp4"
+            class="video-container"></video>
+</div>
+
+<!-- <<section-2>> -->
+<section hidden class="slider-section py-4">
+    <div class="container">
+        <div id="eduAutoSlider" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel"
+            data-bs-interval="3000">
+            <div class="carousel-inner">
+                <div class="carousel-item Questioncontainor" *ngFor="let record in imageUrls">
+                    <div class="overlay"></div>
+                    <img [src]="record" class="d-block w-100 main-slider-img" alt="image1">
+                    <div class="Questioncover">
+                        <button *ngIf="LoginRole === 'H'" (click)="DeleteImage(record)" class="btn btn-danger">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="carousel-caption d-md-block"></div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#eduAutoSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#eduAutoSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container mt-3" *ngIf="LoginRole === 'H'">
+        <div class="p-3 border-primary border-dashed bg-light rounded-3 text-center">
+            <input type="file" (change)="onFileSelected($event)" id="upImg" class="d-none">
+            <label for="upImg" class="btn btn-primary"> <i class="fa fa-upload">Upload images </i> </label>
+        </div>
+    </div>
+</section>
+<!-- -------graduated-table---------------  -->
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <a class="btn btn-primary ms-2 my-3" (click)="ChangeGraduatedview()">
+                <h5>
+                    <span *ngIf="!IsAll">عرض المزيد</span>
+                    <span *ngIf="IsAll">عرض اقل</span>
+                </h5>
+            </a>
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الاسم</th>
+                        <th>السنة</th>
+                        <th>التخصص</th>
+                        <th>النوع</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let grad of filterGraduated">
+                        <td>{{ grad.name }}</td>
+                        <td>{{ grad.year }}</td>
+                        <td>{{ grad.department }}</td>
+                        <td>{{ grad.type }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- <<---------Sign-out--------------->
+<div class="modal fade" id="ratingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-5 overflow-hidden">
+            <div class="modal-body text-center p-5">
+                <h4 class="fw-bold mb-2">Wait! Don't leave yet..</h4>
+                <p class="text-muted">How was your experience today?</p>
+                <div class="d-flex justify-content-center gap-4 my-4">
+                    <div *ngFor="let res of reactions" (click)="submitRating(res)"
+                        class="emoji-card p-3 rounded-4 shadow-sm" [style.border-bottom]="'4px solid ' + res.color">
+                        <span class="display-4 d-block mb-1">{{ res.icon }}</span>
+                        <small class="fw-bold text-uppercase" [style.color]="res.color">{{ res.label }}</small>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none mt-2"
+                    data-bs-dismiss="modal">
+                    I'll rate later.
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

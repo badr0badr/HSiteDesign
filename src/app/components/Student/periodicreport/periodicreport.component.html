@@ -1,0 +1,124 @@
+<!-- --------------- -تقارير فتريه----------------- -->
+  <section class="report-section py-4" dir="rtl" *ngIf="PeriodicReport">
+    <div class=" shadow-sm p-4 bg-white rounded-4">
+      <div class="report-header text-center mb-4">
+        <h5 class="header-title p-2 px-5 d-inline-block border border-primary rounded-pill">
+          تقرير الطالب عن الفترة الأولى من 2025/8/1 إلى 2025/12/31
+        </h5>
+        <div class="mt-3">
+          <span class="sub-header p-2 px-5 border border-primary rounded-3 bg-light">
+            الصف :{{PeriodicReport.grade}}
+          </span>
+        </div>
+      </div>
+
+      <div class="table-responsive mb-4">
+        <table class="table table-bordered text-center align-middle border-dark">
+          <tbody>
+            <tr>
+              <th class="bg-primary-subtle w-25">اسم الطالب</th>
+              <td class="w-50 fw-bold bg-primary-subtle"> {{PeriodicReport.studentName}} </td>
+              <th class="bg-primary-subtle">ID</th>
+              <td class="fw-bold bg-primary-subtle"> {{PeriodicReport.studentId}}   </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive mb-4">
+        <table class="table table-bordered text-center align-middle border-dark">
+          <thead>
+            <tr class="bg-info-subtle">
+              <th rowspan="2" class="align-middle bg-info fw-bold">الشهر</th>
+              <th class="bg-info fw-bold">الواجبات</th>
+              <th class="bg-info fw-bold">الاختبارات "quiz" السريعة</th>
+              <th class="bg-info fw-bold">اعدادات العقل</th>
+              <th class="bg-info fw-bold">الاختبار الشهرى</th>
+              <th class="bg-success-subtle fw-bold fs-5">الإجمالى</th>
+            </tr>
+            <tr class="small-text">
+              <td class="bg-danger-subtle">100</td>
+              <td class="bg-danger-subtle">100</td>
+              <td class="bg-danger-subtle">100</td>
+              <td class="bg-danger-subtle">100</td>
+              <td class="bg-success-subtle text-danger fw-bold fs-5">400</td>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td class="bg-info fw-bold">أغسطس</td>
+                <td> {{PeriodicReport.hw8}} </td>
+                <td> {{PeriodicReport.cl8}}</td>
+                <td>{{PeriodicReport.hs8}}</td>
+                <td>{{PeriodicReport.exam8}}</td>
+                <td class="bg-success-subtle">{{PeriodicReport.total8}}</td>
+              </tr>
+              <tr>
+                <td class="bg-info fw-bold">أكتوبر</td>
+                <td> {{PeriodicReport.hw10}} </td>
+                <td> {{PeriodicReport.cl10}}</td>
+                <td>{{PeriodicReport.hs10}}</td>
+                <td>{{PeriodicReport.exam10}}</td>
+                <td class="bg-success-subtle">{{PeriodicReport.total10}}</td>
+              </tr>
+              <tr>
+                <td class="bg-info fw-bold">نوفمبر</td>
+                <td> {{PeriodicReport.hw11}} </td>
+                <td> {{PeriodicReport.cl11}}</td>
+                <td>{{PeriodicReport.hs11}}</td>
+                <td>{{PeriodicReport.exam11}}</td>
+                <td class="bg-success-subtle">{{PeriodicReport.total11}}</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive mb-4">
+        <table class="table table-bordered text-center align-middle border-dark">
+          <thead class="bg-info-subtle">
+            <tr>
+              <th colspan="6" class="py-2 bg-dark text-light">متوسط الدرجات خلال الفترة الأولى</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-info-subtle">
+              <td rowspan="3" class="w-15 bg-info fw-bold">الدرجة</td>
+              <td class="bg-info fw-bold">الواجبات</td>
+              <td class="bg-info fw-bold">الاختبارات "quiz" السريعة</td>
+              <td class="bg-info fw-bold">اعدادات العقل</td>
+              <td class="bg-info fw-bold">الاختبارات الشهرية</td>
+              <td class="bg-success-subtle fw-bold fs-5">الإمتحان الفترى</td>
+            </tr>
+            
+            <tr>
+              <td class="text-danger-subtle fw-bold bg-danger-subtle">100</td>
+              <td class="text-danger-subtle fw-bold bg-danger-subtle">50</td>
+              <td class="text-danger-subtle fw-bold bg-danger-subtle">400</td>
+              <td class="text-danger-subtle fw-bold bg-danger-subtle">50</td>
+              <td class="text-danger  bg-danger-subtle fw-bold fs-5">100</td>
+            </tr>
+            
+            <tr>
+              <td>{{PeriodicReport.ahw}}</td>
+              <td>{{PeriodicReport.acl}}</td>
+              <td>{{PeriodicReport.ahs}}</td>
+              <td>{{PeriodicReport.aexam}}</td>
+              <td class="bg-success-subtle">{{PeriodicReport.atotal}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle border-dark">
+          <tr>
+            <th rowspan="2" class="bg-success-subtle w-25 fs-4">الإجمالى</th>
+            <td class="py-4">{{PeriodicReport.total}}</td>
+          </tr>
+          <tr>
+            <td class="text-danger fw-bold fs-2 bg-danger-subtle">700</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
